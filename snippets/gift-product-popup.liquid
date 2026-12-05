@@ -1,0 +1,32 @@
+<div
+  class="gift-popup"
+  data-gift-popup
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="GiftPopupTitle-{{ section_id }}"
+>
+  <button type="button" class="gift-popup__overlay" data-gift-popup-close aria-label="Close product popup"></button>
+
+  <div class="gift-popup__dialog" data-gift-popup-dialog tabindex="-1">
+    <button type="button" class="gift-popup__close" data-gift-popup-close aria-label="Close">
+      <img src="{{ 'gift-close.svg' | asset_url }}" alt="" width="17" height="17" loading="lazy">
+    </button>
+
+    <div class="gift-popup__top">
+      <div class="gift-popup__media" data-gift-popup-media></div>
+      <div>
+        <h2 class="gift-popup__title" id="GiftPopupTitle-{{ section_id }}" data-gift-popup-title></h2>
+        <p class="gift-popup__price" data-gift-popup-price></p>
+        <div class="gift-popup__description" data-gift-popup-description></div>
+      </div>
+    </div>
+
+    <div class="gift-popup__options" data-gift-popup-options></div>
+    <p class="gift-popup__status" data-gift-popup-status role="status" aria-live="polite"></p>
+
+    <button type="button" class="gift-popup__submit" data-gift-popup-submit>
+      <span>Add to cart</span>
+    </button>
+  </div>
+</div>

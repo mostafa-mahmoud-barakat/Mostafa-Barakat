@@ -1,0 +1,100 @@
+{
+  "layout": "theme.gift-guide",
+  "sections": {
+    "gift_banner": {
+      "type": "gift-banner",
+      "settings": {
+        "header_text": "Find the ideal gift for your loved ones.",
+        "heading": "The Gift Guide",
+        "description_desktop": "Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.",
+        "description_mobile": "Discover Joy: Your Ultimate Holiday Gift Destination.",
+        "choose_gift_label": "choose gift",
+        "choose_gift_link": "#GiftProductGrid",
+        "shop_now_label": "Shop Now",
+        "shop_now_link": "#GiftProductGrid",
+        "promo_text_desktop": "SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL",
+        "promo_text_mobile": "SUSTAINABLE, ETHICALLY MADE ACTIVEWEAR"
+      }
+    },
+    "gift_product_grid": {
+      "type": "gift-product-grid",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "black-leather-bag",
+            "hotspot_x_desktop": 59,
+            "hotspot_y_desktop": 54,
+            "hotspot_x_mobile": 60,
+            "hotspot_y_mobile": 10
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "blue-silk-tuxedo",
+            "hotspot_x_desktop": 82,
+            "hotspot_y_desktop": 50,
+            "hotspot_x_mobile": 60,
+            "hotspot_y_mobile": 10
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "chequered-red-shirt",
+            "hotspot_x_desktop": 60,
+            "hotspot_y_desktop": 18,
+            "hotspot_x_mobile": 60,
+            "hotspot_y_mobile": 10
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "classic-leather-jacket",
+            "hotspot_x_desktop": 70,
+            "hotspot_y_desktop": 16,
+            "hotspot_x_mobile": 60,
+            "hotspot_y_mobile": 10
+          }
+        },
+        "product_5": {
+          "type": "product",
+          "settings": {
+            "product": "classic-varsity-top",
+            "hotspot_x_desktop": 49,
+            "hotspot_y_desktop": 23,
+            "hotspot_x_mobile": 60,
+            "hotspot_y_mobile": 10
+          }
+        },
+        "product_6": {
+          "type": "product",
+          "settings": {
+            "product": "silk-summer-top",
+            "hotspot_x_desktop": 74,
+            "hotspot_y_desktop": 37,
+            "hotspot_x_mobile": 60,
+            "hotspot_y_mobile": 10
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4",
+        "product_5",
+        "product_6"
+      ],
+      "settings": {
+        "heading": "Tisso vison in the wild"
+      }
+    }
+  },
+  "order": [
+    "gift_banner",
+    "gift_product_grid"
+  ]
+}

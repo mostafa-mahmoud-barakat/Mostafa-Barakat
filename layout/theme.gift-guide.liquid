@@ -1,0 +1,84 @@
+<!doctype html>
+<html class="js gift-guide-html" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+
+    {{ content_for_header }}
+
+    {{ 'gift-fonts.css' | asset_url | stylesheet_tag }}
+
+    <style>
+      html.gift-guide-html,
+      body.gift-guide-body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        color: #000000;
+        font-family: 'Jost', sans-serif;
+        overflow-x: hidden;
+      }
+
+      .gift-guide-body .gift-guide-main {
+        min-height: 100vh;
+      }
+
+      .gift-guide-visually-hidden {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+
+  <body class="gift-guide-body">
+    <a class="gift-guide-visually-hidden" href="#GiftGuideMain">Skip to content</a>
+
+    <main id="GiftGuideMain" class="gift-guide-main" role="main" tabindex="-1" data-template="{{ template.name }}">
+      {{ content_for_layout }}
+    </main>
+
+    <script>
+      window.shopUrl = '{{ request.origin }}';
+      window.routes = {
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        cart_url: '{{ routes.cart_url }}'
+      };
+      window.giftGuideStrings = {
+        addToCart: {{ 'products.product.add_to_cart' | t | json }},
+        soldOut: {{ 'products.product.sold_out' | t | json }},
+        unavailable: {{ 'products.product.unavailable' | t | json }},
+        chooseSize: 'Choose your size',
+        cartError: 'Unable to add to cart. Please try again.',
+        addedToCart: 'Added to cart',
+        jacketAdded: 'Soft Winter Jacket also added'
+      };
+    </script>
+  </body>
+</html>
